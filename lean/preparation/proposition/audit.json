@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At m=0 the empty set is the sole summand and contributes 1. Mathlib cycleGraph 2 is the complete simple graph on two vertices, which is the source P₂.",
+      "clause": "cylinder-and-witten-index",
+      "conclusion": "The integer sum with sign (−1)^|S| is 1 minus the unreduced Euler characteristic of the independence complex.",
+      "definitions": "Fin m × Fin c gives the vertex set. The Cartesian graph product changes one coordinate along an edge while keeping the other fixed. The filter selects each independent vertex set once.",
+      "dependencies": "Adamaszek v2 §1 pp. 1–2, §3 p. 4 and §8 Table 1 p. 17. Mathlib pathGraph, cycleGraph, boxProd and IsIndepSet implement the source definitions.",
+      "hypotheses": "The relevant cycle sizes satisfy c ≥ 2 and each graph is finite.",
+      "nonvacuity": "The empty set is counted at every m and c.",
+      "quantifiers": "The cylinder has m path vertices and c cycle vertices. The target uses every c = 4n+2 with n a natural number and counts independent sets at each m ≥ 0.",
+      "scope_and_credit": "This encodes Adamaszek’s column sequence for the Cartesian cylinder.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The coefficient at m=0 is 1, as confirmed in Appendix Table 1 and by Lean against the frozen file.",
+      "clause": "ordinary-series",
+      "conclusion": "The series is the Taylor expansion at t=0 of the rational function in the source.",
+      "definitions": "PowerSeries.mk builds the ordinary formal series from the integer coefficients cast into ℂ.",
+      "dependencies": "Adamaszek v2 §1 p. 2, the definition of f_c and Theorem 1.3.",
+      "hypotheses": "The source starts at m=0 and Theorem 1.3 establishes rationality at even circumferences.",
+      "nonvacuity": "The nonzero constant coefficient makes the series nonzero.",
+      "quantifiers": "For every m ≥ 0 the coefficient at degree m is the signed count for the m-vertex path.",
+      "scope_and_credit": "The fixed circumference indexes the column. The path size indexes the terms within it.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=0 the circumference is 2, and Appendix Table 2 gives (1−t)/(1+t²). A constant nonzero denominator is also allowed by the inequality and quantification.",
+      "clause": "reduced-denominator-and-simple-zeros",
+      "conclusion": "Every zero of the reduced denominator of the selected column series is simple. The reduced fraction is unique up to a nonzero scalar, which preserves root multiplicities.",
+      "definitions": "IsCoprime encodes reduction over the field ℂ. A nonzero q(0) makes q a unit in ℂ[[t]], so qf=p is equivalent to f=p/q. At any root of q, nonvanishing of the formal derivative is equivalent to multiplicity one.",
+      "dependencies": "Adamaszek v2 Conjecture 1.5 first bullet, Theorem 1.3 and §8 Table 2.",
+      "hypotheses": "The constant term of the denominator is nonzero because the reduced rational function is regular at the origin. Theorem 1.3 guarantees rationality at all circumferences covered by the target.",
+      "nonvacuity": "The six reduced denominators in the source give concrete instances. The conjecture ranges over all n beyond those instances as well.",
+      "quantifiers": "For every n ≥ 0 the target chooses p and q over ℂ. The final implication ranges over every complex z.",
+      "scope_and_credit": "The periodicity sentence is the stated consequence. The second bullet concerns multiplicity at circumference 4n. The two formulas of Conjecture 1.4 allow common factors. Theorem 7.6 supplies those formulas from Conjecture 7.4.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0ea0544841b3e72fa689661cc2f51d5d0dc5f60924296fa63d9284a133185001",
+  "repository": "lean4human/L4H-20261209-010110-399F-AdamaszekCylinderSimpleDenominatorZeros",
+  "reviewer_operation": "site-review-of3LGpXaHaTC46DvSykIj6eFnyiP2u075ASxIiGgbCE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Michał Adamaszek, Hard squares on cylinders revisited, arXiv:1202.1655v2, §1, p. 3, Conjecture 1.5, first bullet (https://arxiv.org/html/1202.1655v2#S1.I3.i1). It first appeared in arXiv:1202.1655v1 (8 February 2012) as Conjecture 1.6, first bullet. Section 3, p. 4, fixes the convention C₂ = P₂. The two publication translations and the frozen manuscript have the same quantified first bullet. The frozen Lean file implements all graph, coefficient, reduction and multiplicity conditions. For a fixed c, index B by independent sets of C_c and set B[S,U]=1 when S∩U is empty, and 0 otherwise. With D[U,U]=(−1)^|U|, the signed layer matrix is T=BD and a_m=e_emptyᵀT^m1. The subset-incidence matrix L[S,R]=1 when R⊆S satisfies B=LDLᵀ by inclusion–exclusion. Ordering subsets by size makes L unit triangular, so T is invertible. The resolvent expression gives a strictly proper fraction since det(I−tT) has full degree and its adjugate has smaller degree. By Theorem 1.3, a simple reduced denominator divides 1−t^P for a common multiple P of its root orders. Strict properness gives a numerator of degree less than P after rewriting over 1−t^P, yielding periodicity from m=0. Conversely a period P≥1 gives this same denominator, which has simple roots in characteristic zero.",
+  "source_digest": "5580837252bbdd6f2857085d857c744d5ed247145a5ce7a1ebae079deb8463cb",
+  "target_id": "proposition"
+}
