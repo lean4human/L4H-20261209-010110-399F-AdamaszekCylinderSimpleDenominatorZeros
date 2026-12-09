@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The graph product is Cartesian. For a finite graph $G$, its Witten index $Z(G)$ is the sum of $(-1)^{|S|}$ over all independent sets $S$, including the empty set.",
+      "id": "cylinder-and-witten-index",
+      "lean_fragment": "noncomputable def AdamaszekCylinder.wittenIndex (m c : ℕ) : ℤ := by\n  classical\n  let G := (SimpleGraph.pathGraph m).boxProd (SimpleGraph.cycleGraph c)\n  let independentSets := Finset.univ.filter\n    (fun s : Finset (Fin m × Fin c) => G.IsIndepSet (s : Set (Fin m × Fin c)))\n  exact ∑ s ∈ independentSets, (-1 : ℤ) ^ s.card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define $f_c(t)=\\sum_{m\\ge0}Z(P_m\\times C_c)t^m$.",
+      "id": "ordinary-series",
+      "lean_fragment": "noncomputable def AdamaszekCylinder.series (c : ℕ) : PowerSeries ℂ :=\n  PowerSeries.mk fun m => (AdamaszekCylinder.wittenIndex m c : ℂ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each integer $n\\ge 0$, prove or disprove that the reduced denominator of $f_{4n+2}(t)$ has only simple complex zeros.",
+      "id": "reduced-denominator-and-simple-zeros",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, ∃ p q : Polynomial ℂ,\n    q.coeff 0 ≠ 0 ∧\n    IsCoprime p q ∧\n    q.toPowerSeries * AdamaszekCylinder.series (4 * n + 2) = p.toPowerSeries ∧\n    ∀ z : ℂ, q.eval z = 0 → q.derivative.eval z ≠ 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-db826dd56a267962c75a4d49f177196522137702",
+  "reading": {
+    "en": {
+      "contribution": "The formal target describes the Cartesian cylinders, their signed independent-set sums, and the denominator of their ordinary generating series after cancellation.",
+      "credit": "Adamaszek posed the conjecture in 2012. Theorem 1.3 proves rationality with roots of unity as denominator zeros. The table after Conjecture 1.5 and Appendix Table 2 give the six cases c = 2, 6, 10, 14, 18, 22. Assis et al., arXiv:1406.5566v1, Appendix B, p. 37 and B.3, pp. 40–41, restate the conjecture and give finite computations.",
+      "motivation": "The conjecture asks whether cancellation leaves only simple poles for the Witten index series at every circumference congruent to 2 modulo 4.",
+      "statement": "For each integer $n\\ge 0$, prove or disprove that the reduced denominator of $f_{4n+2}(t)$ has only simple complex zeros. Adamaszek gives periodicity of $\\bigl(Z(P_m\\times C_{4n+2})\\bigr)_{m\\ge0}$ as a consequence.",
+      "title": "Adamaszek’s Conjecture 1.5 on simple denominator zeros for hard squares on cylinders"
+    },
+    "zh": {
+      "contribution": "Lean 用笛卡儿积图及其独立集带符号和定义普通生成函数，并要求与分子互素的分母在每个复零点处导数非零。",
+      "credit": "Michał Adamaszek 于 2012 年提出该猜想。v1 编为猜想 1.6 首条，v2 编为猜想 1.5 首条。v2 的定理 1.3 给出有理性和单位根限制，附录表 2 给出六个适用周长的约分结果。",
+      "motivation": "对于每个模 4 余 2 的周长，猜想询问柱面 Witten 指数的生成函数约分后是否只有单极点。",
+      "statement": "证明或否证以下猜想。对每个整数 $n\\ge0$，$f_{4n+2}(t)$ 约分后的分母在复数域上只有单根。Adamaszek 给出的推论是序列 $\\bigl(Z(P_m\\times C_{4n+2})\\bigr)_{m\\ge0}$ 具有周期性。",
+      "title": "Adamaszek 第 1.5 猜想首条：柱面硬方块生成函数分母的单根"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-010110-399F-AdamaszekCylinderSimpleDenominatorZeros",
+  "review_scope": {
+    "boundary_cases": "At m=0 the coefficient is 1. At n=0 the circumference is 2 and C₂ is K₂. The first appendix denominator is 1+t² up to a unit.",
+    "correspondence": {
+      "conclusion": "Each complex zero of the reduced denominator is simple.",
+      "correspondence": "A coprime fraction represents the same formal series exactly when multiplying by its denominator gives its numerator. A denominator with nonzero constant term is a unit as a formal series. At a root of a nonzero complex polynomial, its derivative is nonzero exactly for multiplicity one. For a fixed c, index B by independent sets of C_c and set B[S,U]=1 when S∩U is empty, and 0 otherwise. With D[U,U]=(−1)^|U|, the signed layer matrix is T=BD and a_m=e_emptyᵀT^m1. The subset-incidence matrix L[S,R]=1 when R⊆S satisfies B=LDLᵀ by inclusion–exclusion. Ordering subsets by size makes L unit triangular, so T is invertible. The resolvent expression gives a strictly proper fraction since det(I−tT) has full degree and its adjugate has smaller degree. By Theorem 1.3, a simple reduced denominator divides 1−t^P for a common multiple P of its root orders. Strict properness gives a numerator of degree less than P after rewriting over 1−t^P, yielding periodicity from m=0. Conversely a period P≥1 gives this same denominator, which has simple roots in characteristic zero.",
+      "definitions": "The Cartesian cylinder is P_m × C_c. Its signed independent-set sum is Z = 1−χ, and its univariate series starts at m=0.",
+      "hypotheses": "The first bullet covers c=4n+2 for all n≥0. The rational function is expanded at the origin and the fraction is reduced over ℂ.",
+      "reviewer": "site-review-of3LGpXaHaTC46DvSykIj6eFnyiP2u075ASxIiGgbCE",
+      "scope": "Conjecture 1.5 first bullet. The 4n multiplicity bound, the two unreduced denominators of Conjecture 1.4, the necklace return of Conjecture 7.4, and Jonsson’s fixed-height question have distinct statements.",
+      "source_statement": "Michał Adamaszek, Hard squares on cylinders revisited, arXiv:1202.1655v2, §1, p. 3, Conjecture 1.5, first bullet (https://arxiv.org/html/1202.1655v2#S1.I3.i1). It first appeared in arXiv:1202.1655v1 (8 February 2012) as Conjecture 1.6, first bullet. Section 3, p. 4, fixes the convention C₂ = P₂."
+    },
+    "dependencies": "Mathlib finite graphs, polynomial derivative, coprimality and formal power series. The source’s Theorem 1.3 gives rationality and the root-of-unity restriction used in the periodicity implication.",
+    "domains": "The paper’s nonnegative integer indices are Lean natural numbers. The signed counts are integers and the formal series and root test are over ℂ.",
+    "nonvacuity": "Every allowed n specifies a finite Cartesian cylinder for each m and the nonzero constant coefficient is fixed. The appendix evaluates the first six circumferences.",
+    "preparer": "site-publication-db826dd56a267962c75a4d49f177196522137702",
+    "reviewer": "site-review-of3LGpXaHaTC46DvSykIj6eFnyiP2u075ASxIiGgbCE",
+    "source_sha256": "5580837252bbdd6f2857085d857c744d5ed247145a5ce7a1ebae079deb8463cb",
+    "target_digest": "632661892f403b320b9172302c95b741b1ba9c7c01c375c764859dbb2acc8df9"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Michał Adamaszek"
+    ],
+    "locator": "§1, printed p. 3, Conjecture 1.5, first bullet. The graph and series conventions are on pp. 1–2.",
+    "path": "README.md",
+    "prior_credit": "Michał Adamaszek posed the conjecture. His Theorem 1.3 shows rationality and that all denominator zeros are roots of unity for even circumferences. The table after Conjecture 1.5 gives periods 4, 12, 56, 880, 360, and 276640 for circumferences 2, 6, 10, 14, 18, and 22, respectively. Appendix Table 2 gives reduced fractions for these cases.",
+    "revision": "db826dd56a267962c75a4d49f177196522137702",
+    "sha256": "5580837252bbdd6f2857085d857c744d5ed247145a5ce7a1ebae079deb8463cb"
+  },
+  "source_digest": "5580837252bbdd6f2857085d857c744d5ed247145a5ce7a1ebae079deb8463cb",
+  "sources": {
+    "README.md": {
+      "sha256": "5580837252bbdd6f2857085d857c744d5ed247145a5ce7a1ebae079deb8463cb"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Polynomial.Derivative\nimport Mathlib.Combinatorics.SimpleGraph.Clique\nimport Mathlib.Combinatorics.SimpleGraph.CycleGraph\nimport Mathlib.Basic.Complex.Basic\nimport Mathlib.RingTheory.Coprime.Basic\nimport Mathlib.RingTheory.PowerSeries.Basic\n\n/-- The signed sum over all independent vertex sets of the Cartesian cylinder,\nincluding the empty set. -/\nnoncomputable def AdamaszekCylinder.wittenIndex (m c : ℕ) : ℤ := by\n  classical\n  let G := (SimpleGraph.pathGraph m).boxProd (SimpleGraph.cycleGraph c)\n  let independentSets := Finset.univ.filter\n    (fun s : Finset (Fin m × Fin c) => G.IsIndepSet (s : Set (Fin m × Fin c)))\n  exact ∑ s ∈ independentSets, (-1 : ℤ) ^ s.card\n\n/-- The ordinary generating series starts at the empty path. -/\nnoncomputable def AdamaszekCylinder.series (c : ℕ) : PowerSeries ℂ :=\n  PowerSeries.mk fun m => (AdamaszekCylinder.wittenIndex m c : ℂ)\n\n/-- Adamaszek's Conjecture 1.5, first bullet. A coprime numerator and denominator\nrepresent the series, and every complex zero of the denominator is simple. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, ∃ p q : Polynomial ℂ,\n    q.coeff 0 ≠ 0 ∧\n    IsCoprime p q ∧\n    q.toPowerSeries * AdamaszekCylinder.series (4 * n + 2) = p.toPowerSeries ∧\n    ∀ z : ℂ, q.eval z = 0 → q.derivative.eval z ≠ 0\n",
+    "state": "preparing",
+    "target_digest": "632661892f403b320b9172302c95b741b1ba9c7c01c375c764859dbb2acc8df9"
+  },
+  "target_id": "proposition"
+}
