@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-010110-399F-AdamaszekCylinderSimpleDenominatorZeros",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $n\\ge 0$, prove or disprove that the reduced denominator of $f_{4n+2}(t)$ has only simple complex zeros. Adamaszek gives periodicity of $\\bigl(Z(P_m\\times C_{4n+2})\\bigr)_{m\\ge0}$ as a consequence.",
+          "title": "Adamaszek’s Conjecture 1.5 on simple denominator zeros for hard squares on cylinders",
+          "value": "Simple denominator zeros are equivalent to periodicity from $m=0$ at each circumference congruent to 2 modulo 4."
+        },
+        "zh": {
+          "statement": "证明或否证以下猜想。对每个整数 $n\\ge0$，$f_{4n+2}(t)$ 约分后的分母在复数域上只有单根。Adamaszek 给出的推论是序列 $\\bigl(Z(P_m\\times C_{4n+2})\\bigr)_{m\\ge0}$ 具有周期性。",
+          "title": "Adamaszek 第 1.5 猜想首条：柱面硬方块生成函数分母的单根",
+          "value": "在每个模 4 余 2 的周长上，分母只有单根等价于 Witten 指数序列从第 0 项起具有周期性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Michał Adamaszek"
+        ],
+        "locator": "§1, printed p. 3, Conjecture 1.5, first bullet. The graph and series conventions are on pp. 1–2.",
+        "path": "README.md",
+        "prior_credit": "Michał Adamaszek posed the conjecture. His Theorem 1.3 shows rationality and that all denominator zeros are roots of unity for even circumferences. The table after Conjecture 1.5 gives periods 4, 12, 56, 880, 360, and 276640 for circumferences 2, 6, 10, 14, 18, and 22, respectively. Appendix Table 2 gives reduced fractions for these cases.",
+        "revision": "db826dd56a267962c75a4d49f177196522137702",
+        "sha256": "5580837252bbdd6f2857085d857c744d5ed247145a5ce7a1ebae079deb8463cb"
+      },
+      "state": "preparing",
+      "target_digest": "632661892f403b320b9172302c95b741b1ba9c7c01c375c764859dbb2acc8df9"
+    }
+  }
 }
